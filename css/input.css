@@ -398,9 +398,9 @@
   }
 
   .project-detail-card {
-    @apply justify-center w-full bg-p-light opacity-70 rounded-xl 
+    @apply@apply justify-center w-full bg-p-light opacity-70 rounded-xl 
     pt-24 p-6 -mt-16 
-    md:min-h-[20rem] md:pt-6 md:mt-0;
+    md:min-h-[20rem] md:pt-6 md:mt-0 md:-ml-16 md:pl-24 md:mx-auto;
   }
   
   .about-icon-wrapper {
