@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Righteous&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800;12..96,900&family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
 @keyframes peek-up {
@@ -52,13 +53,13 @@
 }
 
 @theme {
-  --color-p-light: #FFEFE8;
-  --color-p-dark: #12061E;
-  --color-a-light: #FEB262;
-  --color-a-dark: #7C52A3;
+  --color-p-light: #F1F0EC;
+  --color-p-dark: #141413;
+  --color-a-light:#F2B705;
+  --color-a-dark: #8C9099;
 
-  --font-display: "Righteous", cursive;
-  --font-sans: "Nunito", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
   
   --shadow-pill: 0 4px 14px 0 rgba(254, 178, 98, 0.25);
   
@@ -84,12 +85,13 @@
   }
   
   h1, h2 {
+    @apply font-black;
     font-family: var(--font-display);
   }
   
   h1 {
     font-size: 1.8rem;
-    font-weight: 700; /* Righteous only has one real weight, but keep this for fallback fonts */
+    font-weight: 900; /* Righteous only has one real weight, but keep this for fallback fonts */
   }
 
   h2 {
@@ -97,9 +99,9 @@
   }
 
   h3, h4 {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: 600;
   }
   
    nav{
@@ -181,7 +183,7 @@
   }
   /*banners*/
   .marquee-container {
-    @apply bg-a-light border-y-4 border-p-dark overflow-hidden w-full whitespace-nowrap py-4 mb-16;
+    @apply bg-p-dark border-y-4 border-a-light overflow-hidden w-full whitespace-nowrap py-4 mb-16;
     margin-top: -4rem;
   }
 
@@ -197,7 +199,7 @@
   }
 
   .marquee-item {
-    @apply font-display text-2xl text-p-dark px-8;
+    @apply font-display text-2xl text-a-light px-8 uppercase;
   }
   
   /*for texts*/
@@ -244,11 +246,11 @@
   
   /*filter*/
   .filter-tab {
-    @apply text-a-dark transition-colors duration-300 cursor-pointer;
+    @apply text-a-light transition-colors duration-300 cursor-pointer;
   }
 
   .filter-tab.active {
-    @apply text-a-light;
+    @apply text-a-dark;
   }
   
   /*cards*/
@@ -264,7 +266,7 @@
   
   .normal-card{
     @apply flex items-center justify-center border-2 rounded-xl shadow-sm p-4 bg-p-dark;
-    border-color: theme(--color-a-dark);
+    border-color: theme(--color-a-light);
   }
   
   .normal-card-content{
