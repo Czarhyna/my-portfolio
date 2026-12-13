@@ -160,3 +160,17 @@ document.querySelectorAll('.filter-tab').forEach((tab) => {
     }, 350);
   });
 });
+
+  /**
+   * Closes the mobile menu after one of its links is tapped.
+   * @param {MouseEvent} event - A click inside the menu.
+   * @returns {void}
+   */
+  function closeMenuOnLinkClick(event) {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      event.currentTarget.hidePopover();
+    }
+  }
+
+  // "?." skips this safely if the menu isn't on the page
+  document.getElementById('mobile-menu')?.addEventListener('click', closeMenuOnLinkClick);

@@ -12,21 +12,44 @@
     
     <body>
         <!-- Navigation Bar -->
-        <nav class="bg-p-dark">
-                <!-- nav container -->
-                <div class="layout-row p-4 mx-auto">
-                    <div>
-                        <a class="font-display" href="index.html">Portfolio</a>
-                    </div>
-                    <div class="layout-cluster">
-                        <a href="#about" class="text-p-light text-link-light">About</a>
-                        <a href="#portfolio" class="text-p-light text-link-light">Works</a>
-                        <a href="#services" class="text-p-light text-link-light">Services</a>
-                        <a href="mailto:jane@example.com" class="text-a-light">Email Me</a>
-                        <!-- <button class="copy-email" data-email="jane@example.com">Email Me</button> -->
-                    </div>
-                </div>
-            </nav>
+        
+<nav class="bg-p-dark">
+  <!-- Nav container -->
+  <div class="layout-row px-8 py-4 mx-auto">
+    <!-- Logo -->
+    <div>
+      <a class="font-display font-black text-2xl text-p-light" href="index.html">C
+        <span class="text-a-dark">/</span>
+        <span class="text-a-light">O</span>
+      </a>
+    </div>
+
+    <!-- Desktop links: hidden on small screens -->
+    <div class="hidden md:flex layout-cluster">
+      <a href="#about" class="text-p-light text-link-light">About</a>
+      <a href="#portfolio" class="text-p-light text-link-light">Works</a>
+      <a href="#services" class="text-p-light text-link-light">Services</a>
+      <a href="mailto:czarhynaorinia.va.com" class="text-a-light">Email Me</a>
+    </div>
+
+    <!-- Burger button: hidden on wide screens -->
+    <button type="button" class="flex md:hidden flex-col gap-1.5 py-3 cursor-pointer"
+            popovertarget="mobile-menu" aria-label="Toggle navigation">
+      <span class="w-6 h-0.5 bg-p-light"></span>
+      <span class="w-6 h-0.5 bg-p-light"></span>
+      <span class="w-6 h-0.5 bg-p-light"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" popover
+       class="inset-x-4 top-24 bottom-auto w-auto flex-col gap-5 rounded-xl border-2 border-a-dark bg-p-dark p-6 open:flex md:open:hidden">
+    <a href="#about" class="text-p-light text-link-light">About</a>
+    <a href="#portfolio" class="text-p-light text-link-light">Works</a>
+    <a href="#services" class="text-p-light text-link-light">Services</a>
+    <a href="mailto:czarhynaorinia.va.com" class="text-a-light">Email Me</a>
+  </div>
+</nav>
         <main>
           <!-- <div class="stack-wrappelative z-0"> -->
             <section id="hero" class="dark-section-wrapper relative overflow-hidden">
