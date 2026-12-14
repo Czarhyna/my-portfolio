@@ -4,80 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recreation F&amp;B event tee</title>
-  <meta name="description" content="Custom T-shirt design case study: three sketches, one client pick, and the final design.">
+  <meta name="description" content="Custom T-shirt design case study: three sketches, one client pick, and the final print.">
   <link rel="stylesheet" href="./css/output.css">
 </head>
 <body>
-  <!-- Navigation Bar -->
-        <nav class="bg-p-dark">
-  <!-- Nav container -->
-  <div class="layout-row px-8 py-4 mx-auto">
-    <!-- Logo -->
-    <div>
-      <a class="font-display font-black text-2xl text-p-light" href="index.html">C
-        <span class="text-a-dark">/</span>
-        <span class="text-a-light">O</span>
-      </a>
+
+  <!-- Navigation bar (links point back to sections on the index page) -->
+  <nav class="bg-p-dark">
+    <div class="layout-row px-8 py-4 mx-auto">
+      <div>
+        <a class="font-display font-black text-2xl text-p-light" href="index.html">C
+          <span class="text-a-dark">/</span>
+          <span class="text-a-light">O</span>
+        </a>
+      </div>
+
+      <!-- Desktop links: hidden on small screens -->
+      <div class="hidden md:flex layout-cluster">
+        <a href="index.html#about" class="text-p-light text-link-light">About</a>
+        <a href="index.html#portfolio" class="text-p-light text-link-light">Works</a>
+        <a href="index.html#services" class="text-p-light text-link-light">Services</a>
+        <a href="mailto:your-email@example.com" class="text-a-light">Email Me</a>
+      </div>
+
+      <!-- Burger button: hidden on wide screens -->
+      <button type="button" class="flex md:hidden flex-col gap-1.5 p-3 cursor-pointer"
+              popovertarget="mobile-menu" aria-label="Toggle navigation">
+        <span class="w-6 h-0.5 bg-p-light"></span>
+        <span class="w-6 h-0.5 bg-p-light"></span>
+        <span class="w-6 h-0.5 bg-p-light"></span>
+      </button>
     </div>
 
-    <!-- Desktop links: hidden on small screens -->
-    <div class="hidden md:flex layout-cluster">
-      <a href="#about" class="text-p-light text-link-light">About</a>
-      <a href="#portfolio" class="text-p-light text-link-light">Works</a>
-      <a href="#services" class="text-p-light text-link-light">Services</a>
-      <a href="mailto:czarhynaorinia.va.com" class="text-a-light">Email Me</a>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" popover
+         class="inset-x-4 top-24 bottom-auto w-auto flex-col gap-5 rounded-xl border-2 border-a-dark bg-p-dark p-6 open:flex md:open:hidden">
+      <a href="index.html#about" class="text-p-light text-link-light">About</a>
+      <a href="index.html#portfolio" class="text-p-light text-link-light">Works</a>
+      <a href="index.html#services" class="text-p-light text-link-light">Services</a>
+      <a href="mailto:your-email@example.com" class="text-a-light">Email Me</a>
     </div>
-
-    <!-- Burger button: hidden on wide screens -->
-    <button type="button" class="flex md:hidden flex-col gap-1.5 py-3 cursor-pointer"
-            popovertarget="mobile-menu" aria-label="Toggle navigation">
-      <span class="w-6 h-0.5 bg-p-light"></span>
-      <span class="w-6 h-0.5 bg-p-light"></span>
-      <span class="w-6 h-0.5 bg-p-light"></span>
-    </button>
-  </div>
-
-  <!-- Mobile menu -->
-  <div id="mobile-menu" popover
-       class="inset-x-4 top-24 bottom-auto w-auto flex-col gap-5 rounded-xl border-2 border-a-dark bg-p-dark p-6 open:flex md:open:hidden">
-    <a href="#about" class="text-p-light text-link-light">About</a>
-    <a href="#portfolio" class="text-p-light text-link-light">Works</a>
-    <a href="#services" class="text-p-light text-link-light">Services</a>
-    <a href="mailto:czarhynaorinia.va.com" class="text-a-light">Email Me</a>
-  </div>
-</nav>
+  </nav>
 
   <main>
 
-    <!-- Hero: project title and the finished design -->
-    <header class="light-section-wrapper grid-lines-bg">
-      <div class="section-container hero-layout relative z-10">
-        <div class="layout-stack items-center text-center text-p-dark motion-safe:animate-fade-up md:w-1/2 md:items-start md:text-left">
-          <span class="pill-text-accent2 py-1">T-shirt design</span>
-          <h1 class="text-4xl leading-tight md:text-6xl">A team shirt with a wild side</h1>
-          <p class="text-lg">
-            A custom tee for Recreation F&amp;B for their event AAW 2026. The client wanted their event theme "Jumanji"
-            and their team name in one design, so I sketched three ways to do it.
+    <!-- Hero: title on the left, tilted mockup running off the right edge -->
+    <header class="light-section-wrapper grid-lines-bg overflow-hidden">
+      <div class="section-container hero-layout relative z-10 max-w-none flex-row justify-between gap-3 pl-5 pr-0 md:pl-[8vw]">
+        <div class="layout-stack w-[56%] text-p-dark motion-safe:animate-fade-up md:w-1/2">
+          <h1 class="text-balance text-3xl leading-tight md:text-6xl">A team shirt with a wild side</h1>
+          <p class="text-sm md:text-lg">
+            A custom tee for Recreation F&amp;B at AAW 2026. The client wanted their event theme
+            and team name in one design.
           </p>
-          <div class="layout-cluster justify-center md:justify-start">
-            <span class="pill-text-accent2-bg py-1">Recreation F&amp;B</span>
-            <span class="pill-text-accent2-bg py-1">AAW 2026</span>
-            <span class="pill-text-accent2-bg py-1">Sketches + final design</span>
-          </div>
         </div>
 
-        <figure class="w-full max-w-sm motion-safe:animate-scale-in">
+        <div class="my-8 w-[44%] max-w-sm shrink-0 translate-x-[10%] rotate-[22deg] md:my-14 md:w-[36%]">
           <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-final" aria-label="Enlarge the final design mockup">
-            <img class="h-auto w-full rounded-xl shadow-md" src="./assets/imgs/webp/Jumanji/final-mockup.webp" width="864" height="1152"
-                 alt="Olive green T-shirt on a wooden hanger with a cream safari-pattern print reading Recreation F&amp;B, AAW 2026">
+            <img class="h-auto w-full drop-shadow-[0_14px_16px_rgba(18,6,30,0.35)]" src="./assets/imgs/Jumanji/webp/final-cutout.webp" width="757" height="848"
+                 alt="Mockup of an olive green T-shirt with a cream safari-pattern print reading Recreation F&amp;B, AAW 2026">
           </button>
-          <figcaption class="pt-2 text-center text-sm text-p-dark">Final design mockup. Tap to enlarge.</figcaption>
-        </figure>
+        </div>
       </div>
     </header>
 
-    <!-- Moving banner: the three lines are identical so the loop has no jump -->
-    <div class="marquee-container relative z-10" aria-hidden="true">
+    <!-- Moving banner: the lines are identical so the loop has no jump -->
+    <div class="marquee-container relative z-10 mb-10" aria-hidden="true">
       <div class="marquee-track">
         <span class="marquee-item">Recreation F&amp;B ✦ AAW 2026 ✦ Custom team tee ✦</span>
         <span class="marquee-item">Recreation F&amp;B ✦ AAW 2026 ✦ Custom team tee ✦</span>
@@ -88,134 +80,128 @@
       </div>
     </div>
 
-    <!-- The three concepts sent to the client -->
+    <!-- Sketches: stacked on small screens, three in a row on wider ones -->
     <section class="dark-section-wrapper grid-lines-bg pt-0" aria-labelledby="sketches-title">
-      <div class="section-container relative z-10">
-        <h2 id="sketches-title" class="text-center leading-tight text-p-light">Sketches</h2>
-        <p class="mx-auto max-w-prose text-center text-p-light">
-          Each one handles the theme and the team name differently. The client picked the third.
-        </p>
+      <div class="section-container relative z-10 max-w-5xl px-5 md:px-8">
+        <h2 id="sketches-title" class="text-center text-4xl leading-tight text-p-light md:text-6xl">Sketches</h2>
+        <div class="mx-auto mt-2 h-1 w-2/3 max-w-md rounded-full bg-a-dark" aria-hidden="true"></div>
 
-        <ol class="card-grid mt-8">
-          <li class="normal-card col-span-3 flex-col justify-start gap-4 md:col-span-1">
-            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-1" aria-label="Enlarge sketch 1">
-              <img class="h-auto w-full rounded-lg" src="./assets/Jumanji/concept-1.webp" width="600" height="750" loading="lazy"
-                   alt="Sketch 1: large AAW 2026 lettering filled with animal patterns, Recreation above and F&amp;B below">
+        <!-- The client's pick comes first so it sits on top when stacked;
+             md:order-* moves it back to the middle on wider screens -->
+        <ul class="card-grid mt-8 grid-cols-1 gap-6 md:grid-cols-[1fr_1.35fr_1fr] md:items-end">
+          <li class="normal-card min-w-0 flex-col justify-start gap-3 border-a-light p-4 shadow-pill md:order-2 md:pb-8">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-3" aria-label="Enlarge the pattern panels sketch">
+              <img class="h-auto w-full rounded-lg" src="./assets/imgs/Jumanji/webp/concept-3.webp" width="600" height="750" loading="lazy"
+                   alt="Three framed panels with animal spots, branches and zebra stripes around the team name">
             </button>
-            <div class="normal-card-content">
-              <h3>1. Animal-print type</h3>
-              <p>Big AAW 2026 letters, each filled with animal markings. The type does all the work.</p>
-            </div>
-          </li>
-
-          <li class="normal-card col-span-3 flex-col justify-start gap-4 md:col-span-1">
-            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-2" aria-label="Enlarge sketch 2">
-              <img class="h-auto w-full rounded-lg" src="./assets/Jumanji/concept-2.webp" width="600" height="750" loading="lazy"
-                   alt="Sketch 2: a patchwork of tiles showing a bird, a palm tree, a lion and a leaf">
-            </button>
-            <div class="normal-card-content">
-              <h3>2. Wildlife tiles</h3>
-              <p>A patchwork of a bird, a palm, a lion and a leaf, with the team name tucked around the edges.</p>
-            </div>
-          </li>
-
-          <li class="normal-card col-span-3 flex-col justify-start gap-4 border-a-light shadow-pill md:col-span-1">
-            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-3" aria-label="Enlarge sketch 3">
-              <img class="h-auto w-full rounded-lg" src="./assets/Jumanji/concept-3.webp" width="600" height="750" loading="lazy"
-                   alt="Sketch 3: three framed panels with animal spots, branches and zebra stripes around the team name">
-            </button>
-            <div class="normal-card-content items-center">
+            <div class="normal-card-content items-center gap-2">
+              <h3 class="text-xl">Pattern panels</h3>
+              <p class="text-base">Spots, branches and stripes built around the team name.</p>
               <span class="pill-text-accent py-1">Client's pick</span>
-              <h3>3. Pattern panels</h3>
-              <p>Three framed panels of spots, branches and stripes, with the team name built into them.</p>
             </div>
           </li>
-        </ol>
+
+          <li class="normal-card min-w-0 flex-col justify-start gap-3 p-4 md:order-1">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-1" aria-label="Enlarge the animal-print type sketch">
+              <img class="h-auto w-full rounded-lg" src="./assets/imgs/Jumanji/webp/concept-1.webp" width="600" height="750" loading="lazy"
+                   alt="Large AAW 2026 lettering filled with animal patterns, Recreation above and F&amp;B below">
+            </button>
+            <div class="normal-card-content gap-2">
+              <h3 class="text-lg">Animal-print type</h3>
+              <p class="text-base">Big letters filled with animal markings.</p>
+            </div>
+          </li>
+
+          <li class="normal-card min-w-0 flex-col justify-start gap-3 p-4 md:order-3">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-2" aria-label="Enlarge the wildlife tiles sketch">
+              <img class="h-auto w-full rounded-lg" src="./assets/imgs/Jumanji/webp/concept-2.webp" width="600" height="750" loading="lazy"
+                   alt="A patchwork of tiles showing a bird, a palm tree, a lion and a leaf">
+            </button>
+            <div class="normal-card-content gap-2">
+              <h3 class="text-lg">Wildlife tiles</h3>
+              <p class="text-base">A bird, palm, lion and leaf in a patchwork.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Sketch compared with the finished print -->
-    <section class="light-section-wrapper section-brick-transition relative -mt-5" aria-labelledby="final-title">
-      <div class="section-container text-p-dark">
-        <h2 id="final-title" class="text-center leading-tight">Final print</h2>
+    <!-- Final print: story and colours on the left, artwork on the right -->
+    <section class="light-section-wrapper" aria-labelledby="final-title">
+      <div class="section-container max-w-4xl px-5 text-p-dark md:px-8">
+        <h2 id="final-title" class="text-4xl leading-tight md:text-6xl">Final print</h2>
 
-        <div class="mx-auto mt-8 grid max-w-3xl grid-cols-2 items-end gap-4 md:gap-8">
-          <figure class="min-w-0">
-            <img class="h-auto w-full mix-blend-multiply" src="./assets/Jumanji/concept-3.webp" width="600" height="750" loading="lazy" alt="The chosen sketch">
-            <figcaption class="pt-2 text-center font-bold">Sketch</figcaption>
-          </figure>
-          <figure class="min-w-0">
-            <img class="h-auto w-full rounded-xl shadow-md" src="./assets/Jumanji/final-print.webp" width="372" height="494" loading="lazy" alt="Close-up of the finished print">
-            <figcaption class="pt-2 text-center font-bold">Final</figcaption>
-          </figure>
+        <div class="mt-6 grid grid-cols-[1.4fr_1fr] items-center gap-4 md:gap-12">
+          <div class="layout-stack min-w-0 text-sm md:text-lg">
+            <p>The panel layout stayed. Rough branches became hanging vines, and loose strokes became solid spots and zebra stripes.</p>
+            <p>Clean, widely spaced lettering replaced the handwriting, with one tan ampersand as the accent.</p>
+
+            <h3 class="text-sm md:text-lg">Colours</h3>
+            <ul class="layout-cluster -mt-2 gap-2 md:gap-4">
+              <li class="h-7 w-10 rounded-md border-2 border-p-dark/20 bg-[#505633] md:h-10 md:w-16"><span class="sr-only">Olive #505633</span></li>
+              <li class="h-7 w-10 rounded-md border-2 border-p-dark/20 bg-[#E7E8C8] md:h-10 md:w-16"><span class="sr-only">Cream #E7E8C8</span></li>
+              <li class="h-7 w-10 rounded-md border-2 border-p-dark/20 bg-[#D5A36B] md:h-10 md:w-16"><span class="sr-only">Tan #D5A36B</span></li>
+            </ul>
+          </div>
+
+          <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-print" aria-label="Enlarge the final print">
+            <img class="h-auto w-full rounded-xl shadow-md" src="./assets/imgs/Jumanji/png/final with bg.png" width="372" height="494" loading="lazy"
+                 alt="Close-up of the final print">
+          </button>
         </div>
-
-        <ul class="layout-stack mx-auto mt-8 max-w-3xl list-disc pl-5">
-          <li>The layout stayed: a tall panel for Recreation, two stacked panels for F&amp; and B.</li>
-          <li>The rough branches became hanging vines with a grass edge underneath.</li>
-          <li>Loose strokes turned into solid spots and zebra stripes that stay bold on fabric.</li>
-          <li>Clean, widely spaced lettering replaced the handwriting, with one tan ampersand as the accent.</li>
-        </ul>
       </div>
     </section>
 
-    <!-- Colours used on the shirt (one-off values, so written inline as arbitrary values) -->
-    <section class="dark-section-wrapper section-brick-transition relative -mt-5" aria-labelledby="colours-title">
+    <!-- Call to action, with your brick edge on top -->
+    <section class="dark-section-wrapper section-brick-transition relative -mt-5" aria-labelledby="contact-title">
       <div class="section-container text-center text-p-light">
-        <h2 id="colours-title" class="leading-tight">Colours</h2>
-        <p class="mx-auto max-w-prose">An earthy base keeps the safari mood. The cream print stands out on it, and the tan is saved for a single character.</p>
-        <ul class="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-3 md:gap-6">
-          <li class="min-w-0">
-            <div class="h-24 rounded-xl border-2 border-p-light/30 bg-[#505633]"></div>
-            <p class="pt-2 font-bold">Olive</p>
-            <p class="text-sm">#505633</p>
-          </li>
-          <li class="min-w-0">
-            <div class="h-24 rounded-xl border-2 border-p-light/30 bg-[#E7E8C8]"></div>
-            <p class="pt-2 font-bold">Cream</p>
-            <p class="text-sm">#E7E8C8</p>
-          </li>
-          <li class="min-w-0">
-            <div class="h-24 rounded-xl border-2 border-p-light/30 bg-[#D5A36B]"></div>
-            <p class="pt-2 font-bold">Tan</p>
-            <p class="text-sm">#D5A36B</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Call to action -->
-    <section id="contact" class="light-section-wrapper section-brick-transition relative -mt-5 scroll-mt-16">
-      <div class="section-container text-center text-p-dark">
-        <h2 class="leading-tight">Need a shirt?</h2>
-        <p class="mx-auto max-w-prose">Send me your theme and team name. I'll sketch a few directions and you choose the one that feels like you.</p>
-        <a class="button-text-ad mt-6 inline-block rounded-full border-2 border-a-dark px-6 py-3 font-bold text-a-dark hover:text-p-light" href="mailto:hello@example.com">Email hello@example.com</a>
+        <h2 id="contact-title" class="text-4xl leading-tight md:text-6xl">Need one?</h2>
+        <div class="mx-auto mt-2 h-1 w-2/3 max-w-md rounded-full bg-a-dark" aria-hidden="true"></div>
+        <p class="mx-auto mt-4 max-w-prose">Send me your theme and team name, and I'll sketch a few directions.</p>
+        <a class="button-text-al mt-6 inline-block rounded-full border-2 border-a-light px-10 py-3 font-bold text-a-light hover:text-p-dark" href="mailto:your-email@example.com">Email me</a>
       </div>
     </section>
   </main>
 
-  <footer class="bg-p-dark py-8 text-center text-sm text-p-light">&copy; 2026 Jane Doe</footer>
+  <footer class="border-t border-p-light/15 bg-p-dark py-6 text-center text-sm text-p-light">&copy; 2026 Czarhyna</footer>
 
-  <!-- Enlarged views: native popovers using your .project-modal, no JavaScript.
-       m-auto centres them, because Tailwind's reset removes the browser default. -->
+  <!-- Enlarged views using your .project-modal (m-auto centres them) -->
   <div id="zoom-final" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Final design mockup">
     <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-final" popovertargetaction="hide" aria-label="Close">✕</button>
-    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/final-mockup.webp" width="864" height="1152" loading="lazy" alt="Final design mockup, enlarged">
+    <img class="mx-auto h-auto max-h-[68vh] w-auto" src="./assets/Jumanji/final-cutout.webp" width="757" height="848" loading="lazy" alt="Final design mockup, enlarged">
+    <p class="pt-2 text-center text-sm">Design mockup</p>
   </div>
-  <div id="zoom-1" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Sketch 1">
+  <div id="zoom-1" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Animal-print type sketch">
     <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-1" popovertargetaction="hide" aria-label="Close">✕</button>
-    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/concept-1.webp" width="600" height="750" loading="lazy" alt="Sketch 1, enlarged">
+    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/concept-1.webp" width="600" height="750" loading="lazy" alt="Animal-print type sketch, enlarged">
   </div>
-  <div id="zoom-2" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Sketch 2">
+  <div id="zoom-2" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Wildlife tiles sketch">
     <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-2" popovertargetaction="hide" aria-label="Close">✕</button>
-    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/concept-2.webp" width="600" height="750" loading="lazy" alt="Sketch 2, enlarged">
+    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/concept-2.webp" width="600" height="750" loading="lazy" alt="Wildlife tiles sketch, enlarged">
   </div>
-  <div id="zoom-3" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Sketch 3">
+  <div id="zoom-3" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Pattern panels sketch">
     <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-3" popovertargetaction="hide" aria-label="Close">✕</button>
-    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/concept-3.webp" width="600" height="750" loading="lazy" alt="Sketch 3, enlarged">
+    <img class="mx-auto h-auto max-h-[70vh] w-auto rounded-xl" src="./assets/Jumanji/concept-3.webp" width="600" height="750" loading="lazy" alt="Pattern panels sketch, enlarged">
+  </div>
+  <div id="zoom-print" class="project-modal m-auto w-[min(92vw,32rem)] pt-14" popover aria-label="Final print">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-print" popovertargetaction="hide" aria-label="Close">✕</button>
+    <img class="mx-auto h-auto max-h-[70vh] w-full object-contain rounded-xl" src="./assets/Jumanji/final-print.webp" width="372" height="494" loading="lazy" alt="Final print, enlarged">
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-  <script>eruda.init();</script>
+  <script>
+    /**
+     * Closes the mobile menu after one of its links is tapped.
+     * @param {MouseEvent} event - A click inside the menu.
+     * @returns {void}
+     */
+    function closeMenuOnLinkClick(event) {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        event.currentTarget.hidePopover();
+      }
+    }
+
+    // "?." skips this safely if the menu isn't on the page
+    document.getElementById('mobile-menu')?.addEventListener('click', closeMenuOnLinkClick);
+  </script>
 </body>
 </html>
