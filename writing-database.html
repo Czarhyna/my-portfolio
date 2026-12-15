@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing database case study</title>
+  <meta name="description" content="Case study: a Notion database that keeps a 300+ chapter web novel organized.">
+  <link rel="stylesheet" href="./css/output.css">
+</head>
+<body>
+
+  <!-- Navigation bar: logo and links on the left, call to action on the right -->
+  <nav class="bg-p-dark" aria-label="Main">
+    <div class="layout-row px-5 py-4 mx-auto md:px-8">
+      <div class="layout-cluster gap-3 md:gap-6">
+        <a class="font-display font-black text-2xl text-p-light" href="index.html">C
+          <span class="text-a-dark">/</span>
+          <span class="text-a-light">O</span>
+        </a>
+
+        <!-- Desktop links: hidden on small screens -->
+        <div class="hidden md:flex layout-cluster">
+          <a href="index.html#about" class="text-p-light text-link-light">About</a>
+          <a href="index.html#portfolio" class="text-p-light text-link-light">Works</a>
+          <a href="index.html#services" class="text-p-light text-link-light">Services</a>
+        </div>
+
+        <!-- Burger button: hidden on wide screens -->
+        <button type="button" class="flex md:hidden flex-col gap-1.5 p-3 cursor-pointer"
+                popovertarget="mobile-menu" aria-label="Toggle navigation">
+          <span class="w-6 h-0.5 bg-p-light"></span>
+          <span class="w-6 h-0.5 bg-p-light"></span>
+          <span class="w-6 h-0.5 bg-p-light"></span>
+        </button>
+      </div>
+
+      <a href="mailto:your-email@example.com"
+         class="button-text-al rounded-full border-2 border-a-light px-5 py-1.5 text-sm font-bold text-a-light hover:text-p-dark">Email me</a>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" popover
+         class="inset-x-4 top-24 bottom-auto w-auto flex-col gap-5 rounded-xl border-2 border-a-dark bg-p-dark p-6 open:flex md:open:hidden">
+      <a href="index.html#about" class="text-p-light text-link-light">About</a>
+      <a href="index.html#portfolio" class="text-p-light text-link-light">Works</a>
+      <a href="index.html#services" class="text-p-light text-link-light">Services</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 1. Overview: breadcrumb, title, short description, then role / platform / scope -->
+    <header class="light-section-wrapper grid-lines-bg">
+      <div class="section-container relative z-10 max-w-4xl px-5 text-p-dark md:px-8">
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="layout-cluster gap-2">
+            <li><a class="underline underline-offset-4" href="index.html">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a class="underline underline-offset-4" href="index.html#portfolio">Works</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-bold">Writing database</li>
+          </ol>
+        </nav>
+
+        <div class="mt-10 text-center">
+          <h1 class="mx-auto max-w-3xl text-balance text-3xl leading-tight md:text-6xl">Notion Novel Tracker</h1>
+          <p class="mx-auto mt-4 max-w-prose text-sm md:text-lg">
+            Long-running serial fiction needs a single source of truth. I designed a Notion database that tracks characters, world, lore, items and outlines across multiple novels. It was built after recurring character mix-ups exposed structural gaps in a 300+ chapter story.w
+          </p>
+        </div>
+
+        <dl class="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center md:gap-8">
+          <div class="border-b-2 border-a-light pb-3">
+            <dt class="text-xs font-bold uppercase tracking-widest text-p-dark/70">Role</dt>
+            <dd class="mt-1 text-sm font-bold md:text-base">System design and Maintenance</dd>
+          </div>
+          <div class="border-b-2 border-a-light pb-3">
+            <dt class="text-xs font-bold uppercase tracking-widest text-p-dark/70">Platform</dt>
+            <dd class="mt-1 text-sm font-bold md:text-base">Notion</dd>
+          </div>
+          <div class="border-b-2 border-a-light pb-3">
+            <dt class="text-xs font-bold uppercase tracking-widest text-p-dark/70">Scope</dt>
+            <dd class="mt-1 text-sm font-bold md:text-base">Dashboard and a wiki per novel</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- 2. Problems solved: three cards -->
+    <section class="dark-section-wrapper grid-lines-bg" aria-labelledby="problems-title">
+      <div class="section-container relative z-10 max-w-4xl px-5 text-center text-p-light md:px-8">
+        <h2 id="problems-title" class="text-4xl leading-tight md:text-6xl">Problems solved</h2>
+        <div class="mx-auto mt-2 h-1 w-2/3 max-w-md rounded-full bg-a-dark" aria-hidden="true"></div>
+
+        <ul class="card-grid mt-8 grid-cols-1 text-left md:grid-cols-3">
+          <li class="normal-card flex-col items-start justify-start gap-2 text-p-light">
+            <h3 class="font-display text-xl font-black text-a-light">Character mix-ups</h3>
+            <p class="text-sm md:text-base">The character list has four views by role, and each profile cites the chapters its details come from.</p>
+          </li>
+          <li class="normal-card flex-col items-start justify-start gap-2 text-p-light">
+            <h3 class="font-display text-xl font-black text-a-light">Different rules per story</h3>
+            <p class="text-sm md:text-base">Each Items page explains its story's rules first. Labels carry a novel ID, such as WN-1, so stories stay apart.</p>
+          </li>
+          <li class="normal-card flex-col items-start justify-start gap-2 text-p-light">
+            <h3 class="font-display text-xl font-black text-a-light">Finding old details</h3>
+            <p class="text-sm md:text-base">Searching 300+ chapters by hand is slow, so I used Gemini Notebook (formerly NotebookLM) to gather what I had already written.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Structure: how the database is built, one block per part -->
+    <section class="light-section-wrapper" aria-labelledby="structure-title">
+      <div class="section-container max-w-4xl px-5 text-p-dark md:px-8">
+        <h2 id="structure-title" class="text-4xl leading-tight md:text-6xl">Structure</h2>
+        <p class="mt-4 max-w-prose md:text-lg">
+          A dashboard on top, then one wiki for each novel. Story details are blotted out to avoid
+          spoilers, so what you see is the structure.
+        </p>
+
+        <!-- Dashboard -->
+        <div class="mt-10">
+          <h3 class="text-2xl leading-tight md:text-4xl">Dashboard</h3>
+          <p class="mt-3 max-w-prose md:text-lg">
+            The home page adds up time by task (drafting, editing, brainstorming and admin) and words
+            written per novel. A gallery below lists every novel I'm writing.
+          </p>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-dashboard" aria-label="Enlarge the writing dashboard">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/dashboard.webp" width="1267" height="522" loading="lazy"
+                   alt="Notion writing dashboard with links to System, Characters, World, Lore and Items above a gallery of two writing projects">
+            </button>
+          </figure>
+
+          <div class="layout-cluster mt-6 items-start">
+            <figure class="w-full max-w-sm">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/word-count.webp" width="395" height="360" loading="lazy"
+                   alt="Donut chart splitting the word count between two writing projects">
+              <figcaption class="mt-2 text-sm">Word count by novel.</figcaption>
+            </figure>
+
+            <!-- Weekly statistic: save your new screenshot as weekly-statistic.webp,
+                 put its real width and height below, then remove the comment marks.
+            <figure class="w-full max-w-sm">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/weekly-statistic.webp" width="0" height="0" loading="lazy"
+                   alt="Weekly statistics card showing hours spent drafting, editing, brainstorming and on admin">
+              <figcaption class="mt-2 text-sm">Hours by task for one week.</figcaption>
+            </figure>
+            -->
+          </div>
+        </div>
+
+        <!-- One wiki per novel -->
+        <div class="mt-12 border-t border-p-dark/15 pt-12">
+          <h3 class="text-2xl leading-tight md:text-4xl">One wiki per novel</h3>
+          <p class="mt-3 max-w-prose md:text-lg">
+            Each novel has its own wiki, and this one has six sections. The databases are shared and filtered
+            per story.
+          </p>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-wiki" aria-label="Enlarge the novel wiki">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/wiki.webp" width="1267" height="399" loading="lazy"
+                   alt="A novel wiki with six pages: Characters, Items, System, World, Lore Vault and Outline">
+            </button>
+          </figure>
+        </div>
+
+        <!-- Characters -->
+        <div class="mt-12 border-t border-p-dark/15 pt-12">
+          <h3 class="text-2xl leading-tight md:text-4xl">Characters</h3>
+          <p class="mt-3 max-w-prose md:text-lg">
+            Characters are grouped by role, with four views: All, Main, Supporting and Side.
+          </p>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-views" aria-label="Enlarge the character list">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/character-views.webp" width="1267" height="784" loading="lazy"
+                   alt="Character database with four view tabs and groups for protagonist, deuteragonist, supporting and side characters">
+            </button>
+            <figcaption class="mt-2 text-sm">One list, four ways to look at it.</figcaption>
+          </figure>
+
+          <p class="mt-8 max-w-prose md:text-lg">
+            A profile notes which chapters the physical details come from, so a fact can be traced back
+            to its source.
+          </p>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-profile" aria-label="Enlarge the character profile">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/character-page.webp" width="1267" height="929" loading="lazy"
+                   alt="Character profile with a physical description table and notes that cite chapter numbers">
+            </button>
+            <figcaption class="mt-2 text-sm">Chapter numbers sit next to the details.</figcaption>
+          </figure>
+        </div>
+
+        <!-- World and lore -->
+        <div class="mt-12 border-t border-p-dark/15 pt-12">
+          <h3 class="text-2xl leading-tight md:text-4xl">World and lore</h3>
+          <div class="layout-stack mt-3 max-w-prose md:text-lg">
+            <p>Organizations nest under one another and link to their members. Link a character once and it shows on both pages.</p>
+            <p>Lore is grouped into system, terminology and world law. System pages show the related entries through a linked view, not a copy.</p>
+          </div>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-world" aria-label="Enlarge the world database">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/world.webp" width="1267" height="922" loading="lazy"
+                   alt="World database showing nested organizations beside a page with members, sub-items and new entry templates">
+            </button>
+            <figcaption class="mt-2 text-sm">Nested organizations, linked members and templates for new entries.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Items -->
+        <div class="mt-12 border-t border-p-dark/15 pt-12">
+          <h3 class="text-2xl leading-tight md:text-4xl">Items</h3>
+          <p class="mt-3 max-w-prose md:text-lg">
+            Every story has its own rules, so each Items page explains them at the top. The database below
+            records each item's type, effects, price and related chapters.
+          </p>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-items" aria-label="Enlarge the item database">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/item-database.webp" width="1267" height="842" loading="lazy"
+                   alt="Item database table with type tags, price, upkeep and related chapter columns">
+            </button>
+          </figure>
+        </div>
+
+        <!-- Planning -->
+        <div class="mt-12 border-t border-p-dark/15 pt-12">
+          <h3 class="text-2xl leading-tight md:text-4xl">Planning</h3>
+          <p class="mt-3 max-w-prose md:text-lg">
+            Outlines are grouped by volume. Each volume has its arc notes and a chapter list, plus extra tabs
+            when the story needs them, such as a points chart or an in-story schedule.
+          </p>
+
+          <figure class="mt-6">
+            <button type="button" class="w-full cursor-zoom-in" popovertarget="zoom-schedule" aria-label="Enlarge the story schedule">
+              <img class="h-auto w-full rounded-xl border border-p-dark/15 shadow-md" src="./assets/imgs/Notion/webp/schedule.webp" width="1267" height="853" loading="lazy"
+                   alt="In-story schedule table listing days, dates, weekdays and color-coded phases">
+            </button>
+            <figcaption class="mt-2 text-sm">A day-by-day schedule keeps the timeline consistent.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action, with your brick edge on top -->
+    <section class="dark-section-wrapper section-brick-transition relative -mt-5" aria-labelledby="contact-title">
+      <div class="section-container text-center text-p-light">
+        <h2 id="contact-title" class="text-4xl leading-tight md:text-6xl">Too many moving parts?</h2>
+        <div class="mx-auto mt-2 h-1 w-2/3 max-w-md rounded-full bg-a-dark" aria-hidden="true"></div>
+        <p class="mx-auto mt-4 max-w-prose">Tell me what you keep losing track of, and I'll help you organize it.</p>
+        <a class="button-text-al mt-6 inline-block rounded-full border-2 border-a-light px-10 py-3 font-bold text-a-light hover:text-p-dark" href="mailto:your-email@example.com">Email me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-p-light/15 bg-p-dark py-6 text-center text-sm text-p-light">&copy; 2026 Czarhyna</footer>
+
+  <!-- Enlarged views. On phones the image keeps a wide size so you can swipe sideways. -->
+  <div id="zoom-dashboard" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="Writing dashboard, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-dashboard" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/dashboard.webp" width="1267" height="522" loading="lazy" alt="Writing dashboard, enlarged"></div>
+  </div>
+  <div id="zoom-wiki" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="Novel wiki, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-wiki" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/wiki.webp" width="1267" height="399" loading="lazy" alt="Novel wiki, enlarged"></div>
+  </div>
+  <div id="zoom-views" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="Character list, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-views" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/character-views.webp" width="1267" height="784" loading="lazy" alt="Character list, enlarged"></div>
+  </div>
+  <div id="zoom-profile" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="Character profile, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-profile" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/character-page.webp" width="1267" height="929" loading="lazy" alt="Character profile, enlarged"></div>
+  </div>
+  <div id="zoom-world" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="World database, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-world" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/world.webp" width="1267" height="922" loading="lazy" alt="World database, enlarged"></div>
+  </div>
+  <div id="zoom-items" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="Item database, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-items" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/item-database.webp" width="1267" height="842" loading="lazy" alt="Item database, enlarged"></div>
+  </div>
+  <div id="zoom-schedule" class="project-modal m-auto w-[min(96vw,80rem)] pt-14" popover aria-label="Story schedule, enlarged">
+    <button type="button" class="modal-close cursor-pointer" popovertarget="zoom-schedule" popovertargetaction="hide" aria-label="Close">✕</button>
+    <div class="overflow-x-auto"><img class="h-auto w-full min-w-[48rem] md:min-w-0" src="./assets/imgs/Notion/webp/schedule.webp" width="1267" height="853" loading="lazy" alt="Story schedule, enlarged"></div>
+  </div>
+
+  <script>
+    /**
+     * Closes the mobile menu after one of its links is tapped.
+     * @param {MouseEvent} event - A click inside the menu.
+     * @returns {void}
+     */
+    function closeMenuOnLinkClick(event) {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        event.currentTarget.hidePopover();
+      }
+    }
+
+    // "?." skips this safely if the menu isn't on the page
+    document.getElementById('mobile-menu')?.addEventListener('click', closeMenuOnLinkClick);
+  </script>
+</body>
+</html>
