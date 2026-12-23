@@ -105,7 +105,7 @@
                     <div class="normal-card-content">
                         <span class="material-symbols-outlined text-a-light text-4xl">design_services</span>
                         <h3>Design</h3>
-                        <p class="text-sm">This is where you put the description to the services you are offering.</p>
+                        <p class="text-sm">I do branding, graphics, social media templates and many more.</p>
                     </div>
                   </div>
 
@@ -129,34 +129,35 @@
             </section>
             <section id="portfolio" class="dark-section-wrapper grid-lines-bg">
                 <div class="section-container layout-stack">
-                  <h2 class="text-p-light" data-animate="slide-up">My Works</h2>
+                  <h2 class="text-p-light" data-animate="slide-up">Selected Works</h2>
                   
                   <!-- Work Filter -->
                   <div class="layout-cluster justify-center">
                     <a href="#" class="filter-tab active" data-filter="all">All Works</a>
                     <a href="#" class="filter-tab" data-filter="branding">Branding</a>
-                    <a href="#" class="filter-tab" data-filter="web">Web</a>
-                    <a href="#" class="filter-tab" data-filter="side-quests">Side Quests</a>
+                    <a href="#" class="filter-tab" data-filter="social">Social Media Pages</a>
+                    <a href="#" class="filter-tab" data-filter="graphics">Graphics</a>
+                    <a href="#" class="filter-tab" data-filter="tech">Tech & Admin</a>
                   </div>
                   <!-- Work cards -->
                   <div id="works-grid" class="card-grid min-h-[500px] grid-cols-2 md:grid-cols-3 auto-rows-[250px]">
                     <!-- first row -->
-                    <button popovertarget="modal-1" class="s-card group" data-category="branding" data-animate="fade-up" data-modal-trigger>
+                    <button popovertarget="modal-1" class="s-card group" data-category="tech" data-animate="fade-up" data-modal-trigger>
                       <img class="card-image" src="assets/imgs/jpg/proj1.jpg" alt="">
                       <div class="card-content">
-                        <div class="card-title"><p class="text-lg text-p-light">Project Title</p></div>
+                        <div class="card-title"><p class="text-lg text-p-light">IFO's Words Can't Die</p></div>
                         <div class="card-date"><p class="text-lg text-p-light">2026</p></div>
-                        <div class="labels"><span class="label-text">Branding</span></div>
+                        <div class="labels"><span class="label-text">Social Media Page</span></div>
                       </div>
                     </button>
-                    <button popovertarget="modal-1" class="b-card group" data-category="web" data-animate="fade-up" data-modal-trigger>
-                      <img class="card-image" src="assets/imgs/jpg/proj2.jpg" alt="">
+                    <a href="writing-database.html" class="b-card group transition-link" data-category="tech" data-animate="fade-up">
+                      <img class="card-image" src="./assets/imgs/Notion/webp/dashboard.webp" alt="">
                       <div class="card-content">
                         <div class="card-title"><p class="text-lg text-p-light">Project Title</p></div>
                         <div class="card-date"><p class="text-lg text-p-light">2026</p></div>
                         <div class="labels"><span class="label-text">Branding</span></div>
                       </div>
-                    </button>
+                    </a>
                     
                     <!--second row-->
                     <button popovertarget="modal-1" class="b-card group" data-category="branding" data-animate="fade-up" data-modal-trigger>
@@ -164,7 +165,7 @@
                       <div class="card-content">
                         <div class="card-title"><p class="text-lg text-p-light">Project Title</p></div>
                         <div class="card-date"><p class="text-lg text-p-light">2026</p></div>
-                        <div class="labels"><span class="label-text">Branding</span></div>
+                        <div class="labels"><span class="label-text">Graphics</span></div>
                       </div>
                     </button>
                     <button popovertarget="modal-1" class="s-card group" data-category="side-quests" data-animate="fade-up" data-modal-trigger>
@@ -192,6 +193,23 @@
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus aliquam efficitur lectus, at placerat mauris maximus in. Nunc nisi nunc, vulputate facilisis ultricies rhoncus, accumsan vitae odio. Sed magna dolor, ullamcorper vitae facilisis vitae, tincidunt a nisi. Suspendisse pharetra massa vel mauris porta, a sollicitudin turpis semper. Morbi ultricies eros sed sem ornare, nec finibus lacus scelerisque. Sed sed velit sit amet sem venenatis condimentum. Vivamus bibendum nisl nunc, eu ultricies risus laoreet quis. Vestibulum mauris purus, egestas ac volutpat nec, hendrerit in neque. Curabitur vitae fringilla velit. Sed ultrices dolor in metus bibendum, eget pulvinar nisi venenatis. Duis fringilla convallis purus id varius. Sed egestas purus tristique neque fringilla, at porta nisi egestas. Pellentesque in varius lorem. Sed augue erat, dapibus pellentesque ornare eu, ornare ac dui.
                       </p>
                       <a href="#" class="pill-text-accent2 button-text-ad">View Live</a>
+                    </div>
+                  </div>
+
+                  <div popover id="modal-2" class="project-modal">
+                    <button popovertarget="modal-2" popovertargetaction="hide" class="modal-close">✕</button>
+                    <img class="project-detail-image" src="./assets/imgs/Notion/webp/dashboard.webp" alt="">
+                    <div class="project-detail-card layout-stack items-start text-p-dark">
+                      <h3>Notion Novel Tracker</h3>
+                      <ul class="labels gap-2">
+                        <li class="label-text">Tech</li>
+                        <li class="label-text">Admin</li>
+                      </ul>
+                      <b>Role: System Design & Maintenance</b>
+                      <p class="text-justify">
+                        Long-running serial fiction needs a single source of truth. I designed a Notion database that tracks characters, world, lore, items and outlines across multiple novels. It was built after recurring character mix-ups exposed structural gaps in a 300+ chapter story.
+                      </p>
+                      <a href="writing-database.html" class="pill-text-accent2 button-text-ad">View More Details</a>
                     </div>
                   </div>
                 </div>

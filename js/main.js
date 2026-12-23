@@ -174,3 +174,24 @@ document.querySelectorAll('.filter-tab').forEach((tab) => {
 
   // "?." skips this safely if the menu isn't on the page
   document.getElementById('mobile-menu')?.addEventListener('click', closeMenuOnLinkClick);
+
+  document.querySelectorAll(".transition-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+
+        if (
+            e.ctrlKey ||
+            e.metaKey ||
+            link.target === "_blank" ||
+            link.origin !== window.location.origin
+        ) return;
+
+        e.preventDefault();
+
+        document.body.classList.remove("animate-fade-in");
+        document.body.classList.add("animate-fade-out");
+
+        setTimeout(() => {
+            window.location.href = link.href;
+        }, 500);
+    });
+});
